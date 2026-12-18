@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10101a">
+<title>STORE MOHAMMED OSTAOMAR | متجر الألعاب</title>
+<style>
+:root{--bg:#0b0c13;--surface:#151725;--surface2:#1d2133;--line:#30364b;--txt:#f5f6ff;--muted:#aab0c5;--purple:#8b5cf6;--cyan:#22d3ee;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#35215a 0,transparent 38%),radial-gradient(ellipse at 0% 35%,#103445 0,transparent 30%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit}.hero{padding:42px 16px 30px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#151326aa,#0b0c1300)}
+.brand{font-size:clamp(27px,6vw,49px);font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,var(--cyan),#c4b5fd,var(--purple));background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:12px auto 0;max-width:700px;line-height:1.8}
+.badge{display:inline-block;margin-top:16px;padding:7px 13px;border:1px solid #5b4a86;border-radius:99px;color:#d9caff;font-size:12px}
+.container{max-width:1200px;margin:auto;padding:22px 16px 60px}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px}
+input,select,button{font:inherit;border-radius:12px;border:1px solid var(--line);padding:12px;background:var(--surface);color:var(--txt)}
+input{min-width:0}input:focus,select:focus{outline:2px solid var(--purple)}
+button{cursor:pointer}.primary{background:linear-gradient(100deg,var(--purple),#6345c5);border:0;color:white;font-weight:bold}
+.categories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:17px 0 24px}
+.cat{padding:14px 8px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:.2s}
+.cat:hover,.cat.active{border-color:var(--purple);background:#29213f;transform:translateY(-2px)}
+.cat .ico{display:block;font-size:25px;margin-bottom:7px}.cat span:last-child{font-size:13px;font-weight:bold}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 13px}
+.heading h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
+.card{background:linear-gradient(155deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cover{height:142px;background:linear-gradient(135deg,#30214c,#123a48);display:flex;align-items:center;justify-content:center;font-size:43px;color:#c4b5fd;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.content{padding:14px;display:flex;flex-direction:column;gap:9px;flex:1}.content h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:11px;color:#d8d9e8;background:#303349;padding:5px 8px;border-radius:99px}
+.desc{font-size:12px;color:var(--muted);line-height:1.7;min-height:35px}
+.actions{display:flex;gap:8px;margin-top:auto}.actions a,.actions button{flex:1;text-align:center;text-decoration:none;padding:10px 7px;border-radius:10px;font-size:12px}
+.open{background:var(--purple);border:0;color:white}.edit{background:#303349;border:1px solid var(--line)}
+.empty{grid-column:1/-1;text-align:center;padding:38px;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.admin{margin-top:30px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.admin summary{cursor:pointer;font-weight:bold}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.form .wide{grid-column:1/-1}.form input,.form select{width:100%}
+.form-buttons{display:flex;gap:8px;flex-wrap:wrap}.form-buttons button{font-size:13px}
+.notice{font-size:12px;color:var(--muted);line-height:1.9;margin:13px 0 0}
+footer{text-align:center;padding:24px 12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:750px){.categories{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:105px}.content{padding:10px}.content h3{font-size:14px}.desc{font-size:11px}.actions{flex-direction:column}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="brand">STORE MOHAMMED OSTAOMAR</div>
+  <p>متجر ومكتبة الألعاب الرقمية — ألعاب منزلية، ألعاب الكونسول، ROMs، الكمبيوتر، وأندرويد في مكان واحد.</p>
+  <span class="badge">🎮 GAMING STORE • ALL PLATFORMS</span>
+</header>
+<main class="container">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="ابحث عن لعبة أو منصة..." aria-label="البحث">
+    <button class="primary" id="showAll">عرض جميع الألعاب</button>
+  </div>
+  <nav class="categories" aria-label="أقسام المتجر">
+    <button class="cat active" data-cat="الكل"><span class="ico">🕹️</span><span>الكل</span></button>
+    <button class="cat" data-cat="Homebrew"><span class="ico">🏠</span><span>ألعاب منزلية</span></button>
+    <button class="cat" data-cat="Console"><span class="ico">🎮</span><span>ألعاب كونسول</span></button>
+    <button class="cat" data-cat="ROMs"><span class="ico">💾</span><span>ألعاب ROMs</span></button>
+    <button class="cat" data-cat="PC"><span class="ico">🖥️</span><span>ألعاب PC</span></button>
+    <button class="cat" data-cat="Android"><span class="ico">📱</span><span>ألعاب Android</span></button>
+  </nav>
+  <div class="heading"><h2 id="title">أحدث الألعاب</h2><span class="muted" id="count"></span></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <details class="admin">
+    <summary>⚙️ إدارة الألعاب — إضافة / تعديل / حذف</summary>
+    <form class="form" id="form">
+      <input id="name" placeholder="اسم اللعبة *" required>
+      <select id="category"><option value="Homebrew">ألعاب منزلية</option><option value="Console">ألعاب كونسول</option><option value="ROMs">ROMs</option><option value="PC">ألعاب PC</option><option value="Android">ألعاب Android</option></select>
+      <input id="platform" placeholder="المنصة (PS4، PS2، PSP، Windows...)">
+      <input id="version" placeholder="الإصدار أو المنطقة">
+      <input id="size" placeholder="حجم اللعبة (اختياري)">
+      <input id="image" class="wide" type="url" placeholder="رابط صورة الغلاف (اختياري)">
+      <input id="description" class="wide" placeholder="وصف مختصر (اختياري)">
+      <input id="url" class="wide" type="url" placeholder="رابط اللعبة أو الصفحة الرسمية *" required>
+      <div class="form-buttons wide">
+        <button class="primary" type="submit" id="submit">＋ إضافة اللعبة</button>
+        <button type="button" id="cancel" hidden>إلغاء</button>
+        <button type="button" id="export">تصدير القائمة JSON</button>
+        <button type="button" id="import">استيراد القائمة JSON</button>
+        <input id="file" type="file" accept="application/json" hidden>
+      </div>
+    </form>
+    <p class="notice">تنبيه مهم: هذه لوحة إدارة محلية للتجربة؛ الإضافات تُحفظ في المتصفح الحالي فقط ولا تُنشر تلقائياً لكل زوار GitHub Pages. لنشر الألعاب الجديدة لجميع الزوار، حدّث بيانات الألعاب داخل ملف index.html ثم ارفع التعديل إلى GitHub. استخدم روابط قانونية أو روابط ألعاب تملكها/مصرّحاً لك بمشاركتها. لا ترفع ملفات ألعاب محمية بحقوق النشر دون إذن.</p>
+  </details>
+</main>
+<footer>© <span id="year"></span> STORE MOHAMMED OSTAOMAR — All rights reserved.</footer>
+<script>
+/* بيانات البداية: أمثلة توضيحية فقط. استبدل الروابط والصور بروابطك المصرّح بها. */
+const initialGames=[
+ {id:1,name:"RetroArch",category:"Homebrew",platform:"Multi-platform",version:"",size:"",description:"واجهة ومحاكي مفتوح المصدر لتشغيل الأنظمة الكلاسيكية.",image:"",url:"https://www.retroarch.com/"},
+ {id:2,name:"GoldHEN",category:"Homebrew",platform:"PS4",version:"",size:"",description:"أداة Homebrew لجهاز PS4؛ راجع المصدر الرسمي للمشروع.",image:"",url:"https://github.com/"},
+ {id:3,name:"Cuphead",category:"Console",platform:"PS4 / PC / Xbox / Switch",version:"",size:"",description:"مثال بطاقة لعبة كونسول؛ أضف رابط نسختك القانونية.",image:"",url:"https://www.cupheadgame.com/"},
+ {id:4,name:"Dolphin Emulator",category:"ROMs",platform:"GameCube / Wii",version:"",size:"",description:"محاكي مفتوح المصدر؛ يتطلب ملفات ألعاب تملكها قانونياً.",image:"",url:"https://dolphin-emu.org/"},
+ {id:5,name:"Stardew Valley",category:"PC",platform:"Windows / macOS / Linux",version:"",size:"",description:"مثال لعبة كمبيوتر؛ أضف رابط المتجر أو صفحة المطور.",image:"",url:"https://www.stardewvalley.net/"},
+ {id:6,name:"PPSSPP",category:"Android",platform:"Android",version:"",size:"",description:"محاكي PSP لأندرويد؛ استخدم نسخ الألعاب التي تملكها.",image:"",url:"https://www.ppsspp.org/"}
+];
+const STORE_KEY="mohammed_ostaomar_store_v1";
+let games;try{const saved=JSON.parse(localStorage.getItem(STORE_KEY));games=Array.isArray(saved)?saved:initialGames}catch(e){games=initialGames}
+let current="الكل",editing=null;
+const names={الكل:"أحدث الألعاب",Homebrew:"الألعاب المنزلية",Console:"ألعاب الكونسول",ROMs:"مكتبة ROMs",PC:"ألعاب الكمبيوتر",Android:"ألعاب أندرويد"};
+const $=id=>document.getElementById(id);
+function validUrl(value){try{let u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(games))}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=games.filter(g=>(current==="الكل"||g.category===current)&&[g.name,g.platform,g.description].join(" ").toLowerCase().includes(q));
+ $("title").textContent=names[current];$("count").textContent=list.length+" عنصر";
+ $("grid").innerHTML="";
+ if(!list.length){$("grid").innerHTML='<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>';return}
+ list.forEach(g=>{
+  const card=document.createElement("article");card.className="card";
+  const cover=document.createElement("div");cover.className="cover";
+  const image=validUrl(g.image||"");
+  if(image){const img=document.createElement("img");img.src=image;img.alt="غلاف "+g.name;img.loading="lazy";img.onerror=()=>cover.textContent="🎮";cover.appendChild(img)}else cover.textContent="🎮";
+  const content=document.createElement("div");content.className="content";
+  const h=document.createElement("h3");h.textContent=g.name;
+  const tags=document.createElement("div");tags.className="tags";
+  [g.category,g.platform,g.version,g.size].filter(Boolean).forEach(t=>{const s=document.createElement("span");s.className="tag";s.textContent=t;tags.appendChild(s)});
+  const desc=document.createElement("div");desc.className="desc";desc.textContent=g.description||"";
+  const actions=document.createElement("div");actions.className="actions";
+  const a=document.createElement("a");a.className="open";a.textContent="فتح الرابط";const href=validUrl(g.url||"");if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer"}else{a.textContent="لا يوجد رابط";a.removeAttribute("href")}
+  const edit=document.createElement("button");edit.className="edit";edit.textContent="تعديل";edit.onclick=()=>editGame(g.id);
+  const del=document.createElement("button");del.className="edit";del.textContent="حذف";del.onclick=()=>deleteGame(g.id);
+  actions.append(a,edit,del);content.append(h,tags,desc,actions);card.append(cover,content);$("grid").append(card);
+ });
+}
+function reset(){editing=null;$("form").reset();$("submit").textContent="＋ إضافة اللعبة";$("cancel").hidden=true}
+function editGame(id){const g=games.find(x=>String(x.id)===String(id));if(!g)return;editing=id;
+ $("name").value=g.name;$("category").value=g.category;$("platform").value=g.platform||"";$("version").value=g.version||"";
+ $("size").value=g.size||"";$("image").value=g.image||"";$("description").value=g.description||"";$("url").value=g.url||"";
+ $("submit").textContent="حفظ التعديلات";$("cancel").hidden=false;document.querySelector(".admin").open=true;$("name").focus()}
+function deleteGame(id){if(confirm("هل تريد حذف هذه البطاقة؟")){games=games.filter(g=>String(g.id)!==String(id));save();render();if(String(editing)===String(id))reset()}}
+$("form").addEventListener("submit",e=>{e.preventDefault();const url=validUrl($("url").value.trim());if(!url){alert("أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://");return}
+ const item={id:editing??Date.now(),name:$("name").value.trim(),category:$("category").value,platform:$("platform").value.trim(),version:$("version").value.trim(),size:$("size").value.trim(),image:validUrl($("image").value.trim()),description:$("description").value.trim(),url};
+ if(editing!==null)games=games.map(g=>String(g.id)===String(editing)?item:g);else games.unshift(item);
+ save();reset();render()});
+$("cancel").onclick=reset;$("search").addEventListener("input",render);
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{current=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("showAll").onclick=()=>{current="الكل";$("search").value="";document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x.dataset.cat==="الكل"));render()};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(games,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="store-mohammed-ostaomar.json";a.click();URL.revokeObjectURL(a.href)};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(g=>g.name&&g.category&&g.url))throw Error();games=d;save();render();alert("تم استيراد القائمة بنجاح.")}catch(err){alert("ملف JSON غير صالح أو لا يحتوي على بيانات الألعاب المطلوبة.")}e.target.value=""};
+$("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
